@@ -1,184 +1,168 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Hack The Box profile, machines, challenges and badges — 1moree.">
-
-    <title>Hack The Box | 1moree</title>
+    <meta name="description" content="TryHackMe achievements, badges and learning profile — 1moree.">
+    <title>TryHackMe | 1moree</title>
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/style.css">
-
     <script defer src="assets/script.js"></script>
 
     <style>
-        .htb-section {
-            margin-top: 35px;
+        .thm-section {
+            margin-top: 55px;
         }
 
-        .htb-section-title {
+        .thm-section-title {
             color: #00ff66;
-            font-size: 18px;
-            margin-bottom: 16px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
             letter-spacing: 2px;
         }
 
-        .htb-card {
-            background: rgba(0, 255, 102, 0.025);
+        .thm-card {
+            background: rgba(0, 255, 102, 0.035);
             border: 1px solid rgba(0, 255, 102, 0.2);
-            padding: 22px;
-            transition: 0.2s;
+            padding: 24px;
+            transition: 0.25s ease;
         }
 
-        .htb-card:hover {
+        .thm-card:hover {
             border-color: #00ff66;
-            box-shadow: 0 0 15px rgba(0, 255, 102, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(0, 255, 102, 0.08);
         }
 
-        .htb-profile {
+        .thm-profile {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 25px;
             flex-wrap: wrap;
         }
 
-        .htb-profile-info h2 {
+        .thm-logo {
+            font-size: 2.8rem;
+            font-weight: 900;
             color: #00ff66;
+            letter-spacing: -3px;
+        }
+
+        .thm-logo span {
+            color: #fff;
+        }
+
+        .thm-profile-info {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .thm-profile-info h2 {
             margin-bottom: 8px;
         }
 
-        .htb-profile-info p {
-            margin-bottom: 16px;
-        }
-
-        .htb-icon {
-            color: #00ff66;
-            font-size: 28px;
-        }
-
-        .htb-stats {
+        .thm-stats {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
             gap: 15px;
             margin-top: 25px;
         }
 
-        .htb-stat {
-            text-align: center;
-            padding: 22px 12px;
-            background: rgba(0, 255, 102, 0.025);
+        .thm-stat {
             border: 1px solid rgba(0, 255, 102, 0.2);
+            padding: 18px;
+            text-align: center;
+            background: rgba(0, 255, 102, 0.025);
         }
 
-        .htb-stat-number {
+        .thm-stat strong {
+            display: block;
             color: #00ff66;
-            font-size: 32px;
-            font-weight: bold;
+            font-size: 2rem;
         }
 
-        .htb-stat-label {
-            color: #aaa;
-            font-size: 12px;
+        .thm-stat span {
+            font-size: 0.75rem;
             letter-spacing: 1px;
-            margin-top: 5px;
+            color: #aaa;
         }
 
-        .htb-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 15px;
-        }
-
-        .htb-item {
+        .thm-path {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .thm-path-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .thm-path-info h3 {
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .thm-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .thm-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 15px;
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(0, 255, 102, 0.12);
         }
 
-        .htb-item:last-child {
-            border-bottom: none;
-        }
-
-        .htb-item-name {
-            color: #ddd;
-            font-size: 14px;
-        }
-
-        .htb-item-id {
-            color: #777;
-            font-size: 12px;
-            margin-left: 5px;
-        }
-
-        .htb-item .btn {
-            white-space: nowrap;
-            font-size: 11px;
-            padding: 8px 10px;
-        }
-
-        .htb-badge {
-            min-height: 175px;
+        .thm-badge {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
             gap: 12px;
         }
 
-        .htb-badge h3 {
+        .thm-badge-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            transition: 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.15));
+        }
+
+        .thm-badge:hover .thm-badge-image {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 102, 0.4));
+        }
+
+        .thm-badge h3 {
+            font-size: 0.9rem;
+            color: #fff;
+            margin: 0;
+        }
+
+        .thm-badge span {
             color: #00ff66;
-            font-size: 16px;
-            line-height: 1.5;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
         }
 
-        .htb-badge p {
-            color: #888;
-            font-size: 12px;
-        }
-
-        .htb-badge .btn {
-            align-self: flex-start;
-        }
-
-        .htb-note {
-            margin-top: 25px;
-            padding: 15px 18px;
-            border-left: 3px solid #00ff66;
-            background: rgba(0, 255, 102, 0.035);
-            color: #aaa;
-            font-size: 13px;
-        }
-
-        @media (max-width: 650px) {
-            .htb-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .htb-stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-            }
-
-            .htb-stat {
-                padding: 15px 5px;
-            }
-
-            .htb-stat-number {
-                font-size: 25px;
-            }
-
-            .htb-item {
+        @media (max-width: 600px) {
+            .thm-profile {
                 align-items: flex-start;
             }
 
-            .htb-item .btn {
-                font-size: 9px;
-                padding: 7px;
+            .thm-path {
+                align-items: flex-start;
             }
         }
     </style>
@@ -190,9 +174,7 @@
 
 <header class="site-header">
 
-    <a class="brand" href="index.html">
-        1moree<span>_</span>
-    </a>
+    <a class="brand" href="index.html">1moree<span>_</span></a>
 
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
         ☰
@@ -201,8 +183,8 @@
     <nav class="nav">
         <a href="index.html">HOME</a>
         <a href="certificates.html">CERTIFICATES</a>
-        <a href="tryhackme.html">TRYHACKME</a>
-        <a class="active" href="hackthebox.html">HACK THE BOX</a>
+        <a class="active" href="tryhackme.html">TRYHACKME</a>
+        <a href="hackthebox.html">HACK THE BOX</a>
     </nav>
 
 </header>
@@ -211,217 +193,103 @@
 
     <div class="eyebrow">
         <span class="pulse"></span>
-        PRACTICE LABS // HACK THE BOX
+        HANDS-ON LEARNING // TRYHACKME
     </div>
 
     <section class="page-title">
-
-        <span class="prompt-tag">
-            root@1moree:~$ connect htb
-        </span>
-
-        <h1>HACK THE <span>BOX</span>.</h1>
-
-        <p>
-            Machines, challenges, achievements and cybersecurity progress.
-        </p>
-
+        <span class="prompt-tag">root@1moree:~$ connect tryhackme</span>
+        <h1>TRY<span>HACK</span>ME.</h1>
+        <p>Practical cybersecurity learning through guided rooms, challenges and hands-on exercises.</p>
     </section>
 
 
     <!-- PROFILE -->
 
-    <section class="htb-section">
+    <section class="thm-section">
 
-        <h2 class="htb-section-title">
-            01 // PROFILE
-        </h2>
+        <h2 class="thm-section-title">01 // PROFILE</h2>
 
-        <div class="htb-card htb-profile">
+        <div class="thm-card">
 
-            <div class="htb-icon">▣</div>
+            <div class="thm-profile">
 
-            <div class="htb-profile-info">
+                <div class="thm-logo">
+                    THM<span>_</span>
+                </div>
 
-                <h2>HACK THE BOX PROFILE</h2>
+                <div class="thm-profile-info">
 
-                <p class="muted">
-                    My personal Hack The Box profile and activity.
+                    <h2>TRYHACKME PROFILE</h2>
+
+                    <p>
+                        My TryHackMe profile, learning progress
+                        and cybersecurity achievements.
+                    </p>
+
+                    <a class="btn primary"
+                       href="https://tryhackme.com/p/1moree"
+                       target="_blank"
+                       rel="noopener">
+                        VIEW PROFILE ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="thm-stats">
+
+                <div class="thm-stat">
+                    <strong>9</strong>
+                    <span>BADGES</span>
+                </div>
+
+                <div class="thm-stat">
+                    <strong>1</strong>
+                    <span>COMPLETED PATH</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPLETE PATH -->
+
+    <section class="thm-section">
+
+        <h2 class="thm-section-title">02 // COMPLETE PATH</h2>
+
+        <div class="thm-card thm-path">
+
+            <div class="thm-path-info">
+
+                <h3>Complete Path Certificate</h3>
+
+                <p>
+                    Official TryHackMe certificate of completion.
                 </p>
 
+            </div>
+
+            <div class="thm-actions">
+
                 <a class="btn primary"
-                   href="https://profile.hackthebox.com/profile/019dd3c7-aa86-728b-bebf-80a020665859"
+                   href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-JSDWGSOITR.pdf"
                    target="_blank"
                    rel="noopener">
-
-                    OPEN PROFILE ↗
-
+                    VIEW CERTIFICATE ↗
                 </a>
 
-            </div>
+                <a class="btn"
+                   href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-JSDWGSOITR.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    DOWNLOAD PDF ↓
+                </a>
 
-        </div>
-
-        <div class="htb-stats">
-
-            <div class="htb-stat">
-                <div class="htb-stat-number">13</div>
-                <div class="htb-stat-label">MACHINES</div>
-            </div>
-
-            <div class="htb-stat">
-                <div class="htb-stat-number">10</div>
-                <div class="htb-stat-label">CHALLENGES</div>
-            </div>
-
-            <div class="htb-stat">
-                <div class="htb-stat-number">06</div>
-                <div class="htb-stat-label">BADGES</div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- COMPLETE MACHINES -->
-
-    <section class="htb-section">
-
-        <h2 class="htb-section-title">
-            02 // COMPLETE MACHINES
-        </h2>
-
-        <div class="htb-card">
-
-            <div class="htb-item">
-                <span class="htb-item-name">Cap <span class="htb-item-id">#351</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/351" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">DoubleTake <span class="htb-item-id">#1018</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/1018" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">DutyBound <span class="htb-item-id">#999</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/999" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Stream <span class="htb-item-id">#990</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/990" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Touch <span class="htb-item-id">#987</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/987" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Layover <span class="htb-item-id">#984</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/984" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Management <span class="htb-item-id">#981</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/981" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Cohort <span class="htb-item-id">#933</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/933" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Bedside <span class="htb-item-id">#927</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/927" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Paperwork <span class="htb-item-id">#921</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/921" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Enigma <span class="htb-item-id">#915</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/915" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Connected <span class="htb-item-id">#906</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/906" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">TwoMillion <span class="htb-item-id">#547</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/machine/2247256/547" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- COMPLETE CHALLENGES -->
-
-    <section class="htb-section">
-
-        <h2 class="htb-section-title">
-            03 // COMPLETE CHALLENGES
-        </h2>
-
-        <div class="htb-card">
-
-            <div class="htb-item">
-                <span class="htb-item-name">Espresso <span class="htb-item-id">#1254</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/1254" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Lucky Dice <span class="htb-item-id">#1180</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/1180" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">The Puppet Master <span class="htb-item-id">#977</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/977" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Social Media Investigation Hub <span class="htb-item-id">#975</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/975" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Low Logic <span class="htb-item-id">#824</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/824" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">CubeMadness1 <span class="htb-item-id">#302</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/302" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Behind the Scenes <span class="htb-item-id">#301</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/301" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">The Needle <span class="htb-item-id">#220</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/220" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">r0bob1rd <span class="htb-item-id">#837</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/837" target="_blank" rel="noopener">VIEW ↗</a>
-            </div>
-
-            <div class="htb-item">
-                <span class="htb-item-name">Execute <span class="htb-item-id">#640</span></span>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/challenge/2247256/640" target="_blank" rel="noopener">VIEW ↗</a>
             </div>
 
         </div>
@@ -431,66 +299,183 @@
 
     <!-- BADGES -->
 
-    <section class="htb-section">
+    <section class="thm-section">
 
-        <h2 class="htb-section-title">
-            04 // BADGES
-        </h2>
+        <h2 class="thm-section-title">03 // BADGES</h2>
 
-        <div class="htb-grid">
+        <div class="thm-badges">
 
-            <div class="htb-card htb-badge">
-                <div class="htb-icon">◆</div>
-                <h3>Script Kiddie</h3>
-                <p>HTB BADGE #214</p>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/badge/2247256/214" target="_blank" rel="noopener">VIEW BADGE ↗</a>
-            </div>
 
-            <div class="htb-card htb-badge">
-                <div class="htb-icon">◆</div>
-                <h3>Hacker</h3>
-                <p>HTB BADGE #215</p>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/badge/2247256/215" target="_blank" rel="noopener">VIEW BADGE ↗</a>
-            </div>
+            <!-- 30 DAY STREAK -->
 
-            <div class="htb-card htb-badge">
-                <div class="htb-icon">◆</div>
-                <h3>Is There Anybody Out There?</h3>
-                <p>HTB BADGE #231</p>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/badge/2247256/231" target="_blank" rel="noopener">VIEW BADGE ↗</a>
-            </div>
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/30-day-streak"
+               target="_blank"
+               rel="noopener">
 
-            <div class="htb-card htb-badge">
-                <div class="htb-icon">◆</div>
-                <h3>Just Another Brick in the Wall</h3>
-                <p>HTB BADGE #233</p>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/badge/2247256/233" target="_blank" rel="noopener">VIEW BADGE ↗</a>
-            </div>
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/streak30.png"
+                     alt="30 Day Streak">
 
-            <div class="htb-card htb-badge">
-                <div class="htb-icon">◆</div>
-                <h3>Powering Up</h3>
-                <p>HTB BADGE #232</p>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/badge/2247256/232" target="_blank" rel="noopener">VIEW BADGE ↗</a>
-            </div>
+                <h3>30 Day Streak</h3>
 
-            <div class="htb-card htb-badge">
-                <div class="htb-icon">◆</div>
-                <h3>I See Movement</h3>
-                <p>HTB BADGE #234</p>
-                <a class="btn" href="https://labs.hackthebox.com/achievement/badge/2247256/234" target="_blank" rel="noopener">VIEW BADGE ↗</a>
-            </div>
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- 7 DAY STREAK -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/7-day-streak"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/streak7.png"
+                     alt="7 Day Streak">
+
+                <h3>7 Day Streak</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- 3 DAY STREAK -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/3-day-streak"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/streak3.png"
+                     alt="3 Day Streak">
+
+                <h3>3 Day Streak</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- NETWORK FUNDAMENTALS -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/network-fundamentals"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/networkfundamentals.png"
+                     alt="Network Fundamentals">
+
+                <h3>Network Fundamentals</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- WORLD WIDE WEB -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/world-wide-web"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/howthewebworks.png"
+                     alt="World Wide Web">
+
+                <h3>World Wide Web</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- WEB FUNDAMENTALS -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/web-fund"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/webbed.png"
+                     alt="Web Fundamentals">
+
+                <h3>Web Fundamentals</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- TERMINALED -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/terminaled"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/linux.png"
+                     alt="Terminaled">
+
+                <h3>Terminaled</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- SECURITY AWARENESS -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/security-awareness"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/securityawareness.png"
+                     alt="Security Awareness">
+
+                <h3>Security Awareness</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
+
+            <!-- SESSION HELD -->
+
+            <a class="thm-card thm-badge"
+               href="https://tryhackme.com/1moree/badges/session-held"
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/session-held.png"
+                     alt="Session Held">
+
+                <h3>Session Held</h3>
+
+                <span>VIEW BADGE ↗</span>
+
+            </a>
+
 
         </div>
 
     </section>
 
 
-    <div class="htb-note">
-        <b style="color:#00ff66;">HTB STATUS:</b>
-        13 MACHINES // 10 CHALLENGES // 6 BADGES.
-        <br>
-        Continuous learning. Practical skills. Cybersecurity.
+    <div class="notice">
+        <b>INFO:</b>
+        All profile and achievement links lead to the official TryHackMe platform.
     </div>
 
 </main>
