@@ -12,3 +12,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/* NEON CURSOR EFFECT */
+
+document.addEventListener("mousemove", function (e) {
+    document.body.style.setProperty("--cursor-x", e.clientX + "px");
+    document.body.style.setProperty("--cursor-y", e.clientY + "px");
+
+    document.body.classList.add("cursor-active");
+});
+
+document.addEventListener("mouseleave", function () {
+    document.body.classList.remove("cursor-active");
+});
