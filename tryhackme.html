@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="TryHackMe achievements, badges and learning profile — 1moree.">
     <title>TryHackMe | 1moree</title>
+
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/style.css">
     <script defer src="assets/script.js"></script>
@@ -123,17 +124,24 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 170px;
+            min-height: 200px;
             text-align: center;
             text-decoration: none;
             color: inherit;
             gap: 12px;
         }
 
-        .thm-badge-icon {
-            font-size: 2.5rem;
-            color: #00ff66;
-            text-shadow: 0 0 12px rgba(0, 255, 102, 0.3);
+        .thm-badge-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            transition: 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.15));
+        }
+
+        .thm-badge:hover .thm-badge-image {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 102, 0.4));
         }
 
         .thm-badge h3 {
@@ -142,7 +150,7 @@
             margin: 0;
         }
 
-        .thm-badge span:last-child {
+        .thm-badge span {
             color: #00ff66;
             font-size: 0.7rem;
             letter-spacing: 1px;
@@ -161,12 +169,16 @@
 </head>
 
 <body>
+
 <div class="scanlines"></div>
 
 <header class="site-header">
+
     <a class="brand" href="index.html">1moree<span>_</span></a>
 
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+    </button>
 
     <nav class="nav">
         <a href="index.html">HOME</a>
@@ -174,6 +186,7 @@
         <a class="active" href="tryhackme.html">TRYHACKME</a>
         <a href="hackthebox.html">HACK THE BOX</a>
     </nav>
+
 </header>
 
 <main class="wrap page">
@@ -189,18 +202,29 @@
         <p>Practical cybersecurity learning through guided rooms, challenges and hands-on exercises.</p>
     </section>
 
+
     <!-- PROFILE -->
 
     <section class="thm-section">
+
         <h2 class="thm-section-title">01 // PROFILE</h2>
 
         <div class="thm-card">
+
             <div class="thm-profile">
-                <div class="thm-logo">THM<span>_</span></div>
+
+                <div class="thm-logo">
+                    THM<span>_</span>
+                </div>
 
                 <div class="thm-profile-info">
+
                     <h2>TRYHACKME PROFILE</h2>
-                    <p>My TryHackMe profile, learning progress and cybersecurity achievements.</p>
+
+                    <p>
+                        My TryHackMe profile, learning progress
+                        and cybersecurity achievements.
+                    </p>
 
                     <a class="btn primary"
                        href="https://tryhackme.com/p/1moree"
@@ -208,10 +232,13 @@
                        rel="noopener">
                         VIEW PROFILE ↗
                     </a>
+
                 </div>
+
             </div>
 
             <div class="thm-stats">
+
                 <div class="thm-stat">
                     <strong>9</strong>
                     <span>BADGES</span>
@@ -221,22 +248,34 @@
                     <strong>1</strong>
                     <span>COMPLETED PATH</span>
                 </div>
+
             </div>
+
         </div>
+
     </section>
+
 
     <!-- COMPLETE PATH -->
 
     <section class="thm-section">
+
         <h2 class="thm-section-title">02 // COMPLETE PATH</h2>
 
         <div class="thm-card thm-path">
+
             <div class="thm-path-info">
+
                 <h3>Complete Path Certificate</h3>
-                <p>Official TryHackMe certificate of completion.</p>
+
+                <p>
+                    Official TryHackMe certificate of completion.
+                </p>
+
             </div>
 
             <div class="thm-actions">
+
                 <a class="btn primary"
                    href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-JSDWGSOITR.pdf"
                    target="_blank"
@@ -250,101 +289,208 @@
                    rel="noopener">
                     DOWNLOAD PDF ↓
                 </a>
+
             </div>
+
         </div>
+
     </section>
+
 
     <!-- BADGES -->
 
     <section class="thm-section">
+
         <h2 class="thm-section-title">03 // BADGES</h2>
 
         <div class="thm-badges">
 
+
+            <!-- 30 DAY STREAK -->
+
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/30-day-streak"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/streak30.png"
+                     alt="30 Day Streak">
+
                 <h3>30 Day Streak</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- 7 DAY STREAK -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/7-day-streak"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/streak7.png"
+                     alt="7 Day Streak">
+
                 <h3>7 Day Streak</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- 3 DAY STREAK -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/3-day-streak"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/streak3.png"
+                     alt="3 Day Streak">
+
                 <h3>3 Day Streak</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- NETWORK FUNDAMENTALS -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/network-fundamentals"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/networkfundamentals.png"
+                     alt="Network Fundamentals">
+
                 <h3>Network Fundamentals</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- WORLD WIDE WEB -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/world-wide-web"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/howthewebworks.png"
+                     alt="World Wide Web">
+
                 <h3>World Wide Web</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- WEB FUNDAMENTALS -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/web-fund"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/webbed.png"
+                     alt="Web Fundamentals">
+
                 <h3>Web Fundamentals</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- TERMINALED -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/terminaled"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/linux.png"
+                     alt="Terminaled">
+
                 <h3>Terminaled</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- SECURITY AWARENESS -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/security-awareness"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/securityawareness.png"
+                     alt="Security Awareness">
+
                 <h3>Security Awareness</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
+
+
+            <!-- SESSION HELD -->
 
             <a class="thm-card thm-badge"
                href="https://tryhackme.com/1moree/badges/session-held"
-               target="_blank" rel="noopener">
-                <span class="thm-badge-icon">◆</span>
+               target="_blank"
+               rel="noopener">
+
+                <img class="thm-badge-image"
+                     src="assets/image/tryhackme/session-held.png"
+                     alt="Session Held">
+
                 <h3>Session Held</h3>
+
                 <span>VIEW BADGE ↗</span>
+
             </a>
 
+
         </div>
+
     </section>
 
+
     <div class="notice">
-        <b>INFO:</b> All profile and achievement links lead to the official TryHackMe platform.
+        <b>INFO:</b>
+        All profile and achievement links lead to the official TryHackMe platform.
     </div>
 
 </main>
 
+
 <footer>
-    <span>© <span data-year></span> 1moree | HULENKO K.</span>
-    <span><b class="pulse"></b> SYSTEM ONLINE</span>
+
+    <span>
+        © <span data-year></span> 1moree | HULENKO K.
+    </span>
+
+    <span>
+        <b class="pulse"></b> SYSTEM ONLINE
+    </span>
+
 </footer>
 
 </body>
