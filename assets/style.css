@@ -18,42 +18,71 @@
 @keyframes blink{50%{opacity:0}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--green)}}
 @media(max-width:800px){.site-header{padding:18px 20px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#071009;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;gap:17px}.nav.open{display:flex}.wrap{padding:30px 20px 55px}.hero{grid-template-columns:1fr;padding:32px 0 45px}.cards.three{grid-template-columns:1fr}.cards.two,.content-grid{grid-template-columns:1fr}.art-panel{min-height:300px}.platform-panel{align-items:flex-start;flex-direction:column}}
 
-/* NEON CURSOR GLOW */
 
-body::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-
-    background: radial-gradient(
-        circle,
-        rgba(0, 255, 102, 0.13) 0%,
-        rgba(0, 255, 102, 0.06) 35%,
-        transparent 70%
-    );
-
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-
-    left: var(--cursor-x, -500px);
-    top: var(--cursor-y, -500px);
-}
+/* ATOMIC HEART CURSOR */
 
 @media (hover: hover) and (pointer: fine) {
-    body.cursor-active::after {
+
+    body {
+        cursor: none;
+    }
+
+    a, button, input, textarea, select {
+        cursor: none;
+    }
+
+    #atomic-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        background: #00ff66;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10001;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 8px #00ff66, 0 0 16px #00ff66;
+        opacity: 0;
+    }
+
+    #atomic-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        border: 1px solid #00ff66;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 8px rgba(0, 255, 102, 0.45),
+                    inset 0 0 8px rgba(0, 255, 102, 0.12);
+        transition:
+            left 0.12s ease-out,
+            top 0.12s ease-out,
+            width 0.2s ease,
+            height 0.2s ease,
+            border-color 0.2s ease;
+        opacity: 0;
+    }
+
+    body.cursor-active #atomic-cursor-dot,
+    body.cursor-active #atomic-cursor-ring {
         opacity: 1;
+    }
+
+    body.cursor-hover #atomic-cursor-ring {
+        width: 48px;
+        height: 48px;
+        border-color: #ffffff;
     }
 }
 
 @media (hover: none) {
-    body::after {
+    #atomic-cursor-dot,
+    #atomic-cursor-ring {
         display: none;
     }
 }
