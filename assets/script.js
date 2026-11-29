@@ -14,52 +14,65 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* ATOMIC HEART CURSOR */
+
+/* =================================
+   ATOMIC HEART CURSOR
+================================= */
 
 (function () {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        return;
+
+    function initCursor() {
+
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            return;
+        }
+
+        // Prevent duplicate cursor elements
+        document.getElementById("atomic-cursor-dot")?.remove();
+        document.getElementById("atomic-cursor-ring")?.remove();
+
+        const dot = document.createElement("div");
+        dot.id = "atomic-cursor-dot";
+
+        const ring = document.createElement("div");
+        ring.id = "atomic-cursor-ring";
+
+        document.body.appendChild(ring);
+        document.body.appendChild(dot);
+
+        document.addEventListener("pointermove", function (e) {
+
+            dot.style.left = e.clientX + "px";
+            dot.style.top = e.clientY + "px";
+
+            ring.style.left = e.clientX + "px";
+            ring.style.top = e.clientY + "px";
+
+            document.body.classList.add("cursor-active");
+        });
+
+        document.addEventListener("pointerleave", function () {
+            document.body.classList.remove("cursor-active");
+        });
+
+        document.addEventListener("pointerover", function (e) {
+
+            if (e.target.closest("a, button, input, textarea, select")) {
+                document.body.classList.add("cursor-hover");
+            } else {
+                document.body.classList.remove("cursor-hover");
+            }
+
+        });
     }
 
-    const dot = document.createElement("div");
-    dot.id = "atomic-cursor-dot";
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCursor);
+    } else {
+        initCursor();
+    }
 
-    const ring = document.createElement("div");
-    ring.id = "atomic-cursor-ring";
-
-    document.body.appendChild(ring);
-    document.body.appendChild(dot);
-
-    document.addEventListener("mousemove", function (e) {
-        const x = e.clientX;
-        const y = e.clientY;
-
-        dot.style.left = x + "px";
-        dot.style.top = y + "px";
-
-        ring.style.left = x + "px";
-        ring.style.top = y + "px";
-
-        document.body.classList.add("cursor-active");
-    });
-
-    document.addEventListener("mouseleave", function () {
-        document.body.classList.remove("cursor-active");
-    });
-
-    document.addEventListener("mouseenter", function () {
-        document.body.classList.add("cursor-active");
-    });
-
-    document.addEventListener("mouseover", function (e) {
-        if (e.target.closest("a, button, input, textarea, select")) {
-            document.body.classList.add("cursor-hover");
-        } else {
-            document.body.classList.remove("cursor-hover");
-        }
-    });
 })();
-
 
 
 /* =================================
