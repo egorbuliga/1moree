@@ -179,13 +179,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 })();
 
-
 /* =========================================
-   1MOREE — HACK PROGRESS LOADER
+   1MOREE — HOMEPAGE HACK LOADER
 ========================================= */
 
 (function () {
-    // Avoid duplicate loaders
+    // Loader only on homepage
+    const path = window.location.pathname;
+
+    if (
+        !path.endsWith("/1moree/") &&
+        !path.endsWith("/1moree/index.html") &&
+        path !== "/" &&
+        path !== "/index.html"
+    ) {
+        return;
+    }
+
     if (document.getElementById("hack-loader")) return;
 
     const loader = document.createElement("div");
@@ -197,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="loader-content">
 
             <div class="loader-top">
-                <span class="loader-brand">1MOREE // SYSTEM BOOT</span>
+                <span class="loader-brand">1MOREE // SYSTEM ACCESS</span>
                 <span class="loader-status" id="loader-status">INITIALIZING</span>
             </div>
 
@@ -210,22 +220,27 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
 
             <div class="loader-terminal">
+
                 <div class="loader-line current" id="loader-line-1">
-                    [PROCESS] INITIALIZING INTERFACE
+                    user$ python exploit.py
                 </div>
+
                 <div class="loader-line" id="loader-line-2">
-                    [WAIT] LOADING SYSTEM MODULES
+                    [WAIT] EXECUTING EXPLOIT
                 </div>
+
                 <div class="loader-line" id="loader-line-3">
-                    [WAIT] PREPARING ENVIRONMENT
+                    [WAIT] PRIVILEGE ESCALATION
                 </div>
-                <div class="loader-line" id="loader-line-4">
-                    [WAIT] FINALIZING INTERFACE
+
+                <div class="loader-line access-finish" id="loader-line-4">
+                    root@1moree:~# ACCESS FINISH!
                 </div>
+
             </div>
 
             <div class="loader-bottom">
-                <span>SECURE CONNECTION</span>
+                <span>ROOT ACCESS</span>
                 <span>1MOREE.SYS</span>
             </div>
 
@@ -247,11 +262,10 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     let progress = 0;
-    let loaded = false;
     let finished = false;
 
     const startTime = Date.now();
-    const minimumDuration = 1500;
+    const minimumDuration = 1800;
 
     function updateProgress(value) {
         progress = Math.min(100, Math.floor(value));
@@ -270,30 +284,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (index < activeLine) {
                 line.classList.add("done");
-                line.textContent = line.textContent.replace("[WAIT]", "[OK]");
-                line.textContent = line.textContent.replace("[PROCESS]", "[OK]");
+                line.textContent = line.textContent
+                    .replace("[WAIT]", "[OK]");
             } else if (index === activeLine) {
                 line.classList.add("current");
-                line.textContent = line.textContent.replace("[WAIT]", "[PROCESS]");
+                line.textContent = line.textContent
+                    .replace("[WAIT]", "[PROCESS]");
             }
         });
 
-        if (progress >= 100) {
-            status.textContent = "COMPLETE";
-        } else if (progress >= 80) {
-            status.textContent = "FINALIZING";
+        if (progress >= 80) {
+            status.textContent = "ROOT ACCESS";
         } else if (progress >= 50) {
-            status.textContent = "LOADING";
+            status.textContent = "EXPLOITING";
         } else {
             status.textContent = "INITIALIZING";
         }
     }
 
-    // Simulated progress, waiting for the actual page load
     const progressTimer = setInterval(function () {
         if (progress < 92) {
-            const increment = Math.random() * 1.2 + 0.35;
-            updateProgress(Math.min(92, progress + increment));
+            updateProgress(
+                Math.min(92, progress + Math.random() * 1.5 + 0.5)
+            );
         }
     }, 45);
 
@@ -308,12 +321,13 @@ document.addEventListener("DOMContentLoaded", () => {
         lines.forEach(function (line) {
             line.classList.remove("current");
             line.classList.add("done");
+
             line.textContent = line.textContent
                 .replace("[WAIT]", "[OK]")
                 .replace("[PROCESS]", "[OK]");
         });
 
-        status.textContent = "ACCESS READY";
+        status.textContent = "ACCESS GRANTED";
 
         setTimeout(function () {
             loader.classList.add("loader-hidden");
@@ -323,13 +337,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 loader.remove();
             }, 400);
 
-        }, 250);
+        }, 350);
     }
 
     function onPageLoaded() {
-        if (loaded) return;
-        loaded = true;
-
         const elapsed = Date.now() - startTime;
         const remaining = Math.max(0, minimumDuration - elapsed);
 
@@ -338,7 +349,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("load", onPageLoaded, { once: true });
 
-    // Handle cases where the page is already loaded
     if (document.readyState === "complete") {
         onPageLoaded();
     }
