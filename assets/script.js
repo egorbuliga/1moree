@@ -179,3 +179,168 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 })();
 
+
+/* =========================================
+   1MOREE — HACK PROGRESS LOADER
+========================================= */
+
+(function () {
+    // Avoid duplicate loaders
+    if (document.getElementById("hack-loader")) return;
+
+    const loader = document.createElement("div");
+    loader.id = "hack-loader";
+    loader.setAttribute("role", "status");
+    loader.setAttribute("aria-live", "polite");
+
+    loader.innerHTML = `
+        <div class="loader-content">
+
+            <div class="loader-top">
+                <span class="loader-brand">1MOREE // SYSTEM BOOT</span>
+                <span class="loader-status" id="loader-status">INITIALIZING</span>
+            </div>
+
+            <div class="loader-percent">
+                <span id="loader-number">0</span><span class="loader-percent-symbol">%</span>
+            </div>
+
+            <div class="loader-progress-track">
+                <div class="loader-progress-bar" id="loader-bar"></div>
+            </div>
+
+            <div class="loader-terminal">
+                <div class="loader-line current" id="loader-line-1">
+                    [PROCESS] INITIALIZING INTERFACE
+                </div>
+                <div class="loader-line" id="loader-line-2">
+                    [WAIT] LOADING SYSTEM MODULES
+                </div>
+                <div class="loader-line" id="loader-line-3">
+                    [WAIT] PREPARING ENVIRONMENT
+                </div>
+                <div class="loader-line" id="loader-line-4">
+                    [WAIT] FINALIZING INTERFACE
+                </div>
+            </div>
+
+            <div class="loader-bottom">
+                <span>SECURE CONNECTION</span>
+                <span>1MOREE.SYS</span>
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(loader);
+    document.body.classList.add("hack-loader-active");
+
+    const number = document.getElementById("loader-number");
+    const bar = document.getElementById("loader-bar");
+    const status = document.getElementById("loader-status");
+
+    const lines = [
+        document.getElementById("loader-line-1"),
+        document.getElementById("loader-line-2"),
+        document.getElementById("loader-line-3"),
+        document.getElementById("loader-line-4")
+    ];
+
+    let progress = 0;
+    let loaded = false;
+    let finished = false;
+
+    const startTime = Date.now();
+    const minimumDuration = 1500;
+
+    function updateProgress(value) {
+        progress = Math.min(100, Math.floor(value));
+
+        number.textContent = progress;
+        bar.style.width = progress + "%";
+
+        let activeLine = 0;
+
+        if (progress >= 25) activeLine = 1;
+        if (progress >= 50) activeLine = 2;
+        if (progress >= 80) activeLine = 3;
+
+        lines.forEach(function (line, index) {
+            line.classList.remove("done", "current");
+
+            if (index < activeLine) {
+                line.classList.add("done");
+                line.textContent = line.textContent.replace("[WAIT]", "[OK]");
+                line.textContent = line.textContent.replace("[PROCESS]", "[OK]");
+            } else if (index === activeLine) {
+                line.classList.add("current");
+                line.textContent = line.textContent.replace("[WAIT]", "[PROCESS]");
+            }
+        });
+
+        if (progress >= 100) {
+            status.textContent = "COMPLETE";
+        } else if (progress >= 80) {
+            status.textContent = "FINALIZING";
+        } else if (progress >= 50) {
+            status.textContent = "LOADING";
+        } else {
+            status.textContent = "INITIALIZING";
+        }
+    }
+
+    // Simulated progress, waiting for the actual page load
+    const progressTimer = setInterval(function () {
+        if (progress < 92) {
+            const increment = Math.random() * 1.2 + 0.35;
+            updateProgress(Math.min(92, progress + increment));
+        }
+    }, 45);
+
+    function finishLoader() {
+        if (finished) return;
+        finished = true;
+
+        clearInterval(progressTimer);
+
+        updateProgress(100);
+
+        lines.forEach(function (line) {
+            line.classList.remove("current");
+            line.classList.add("done");
+            line.textContent = line.textContent
+                .replace("[WAIT]", "[OK]")
+                .replace("[PROCESS]", "[OK]");
+        });
+
+        status.textContent = "ACCESS READY";
+
+        setTimeout(function () {
+            loader.classList.add("loader-hidden");
+            document.body.classList.remove("hack-loader-active");
+
+            setTimeout(function () {
+                loader.remove();
+            }, 400);
+
+        }, 250);
+    }
+
+    function onPageLoaded() {
+        if (loaded) return;
+        loaded = true;
+
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, minimumDuration - elapsed);
+
+        setTimeout(finishLoader, remaining);
+    }
+
+    window.addEventListener("load", onPageLoaded, { once: true });
+
+    // Handle cases where the page is already loaded
+    if (document.readyState === "complete") {
+        onPageLoaded();
+    }
+
+})();
