@@ -201,3 +201,9 @@
     color: #00ff66;
 }
 
+/* HTB SECTION HEADERS — UNIFIED COLOR */
+
+.htb-section-header span,
+.htb-section-header h2 {
+    color: #00ff66;
+}
