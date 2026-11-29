@@ -244,6 +244,7 @@
 
 
 
+
 /* =================================
    MATRIX RAIN BACKGROUND
 ================================= */
@@ -255,23 +256,87 @@
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.20;
+    opacity: 0.28;
 }
 
-/* Keep website content above Matrix */
+/* Website content above background */
 
 body {
     position: relative;
     isolation: isolate;
 }
 
-body > *:not(#matrix-rain) {
+body > *:not(#matrix-rain):not(#atomic-cursor-dot):not(#atomic-cursor-ring) {
     position: relative;
     z-index: 1;
 }
 
-#matrix-rain {
-    z-index: -1;
+/* =================================
+   ATOMIC HEART CURSOR
+================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    select {
+        cursor: none !important;
+    }
+
+    #atomic-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00ff66;
+        pointer-events: none;
+        z-index: 100002;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 8px #00ff66, 0 0 16px #00ff66;
+        opacity: 0;
+    }
+
+    #atomic-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        border: 1px solid #00ff66;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 100001;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 8px rgba(0, 255, 102, 0.45);
+        transition:
+            width 0.2s ease,
+            height 0.2s ease,
+            border-color 0.2s ease;
+        opacity: 0;
+    }
+
+    body.cursor-active #atomic-cursor-dot,
+    body.cursor-active #atomic-cursor-ring {
+        opacity: 1;
+    }
+
+    body.cursor-hover #atomic-cursor-ring {
+        width: 48px;
+        height: 48px;
+        border-color: #ffffff;
+    }
+}
+
+@media (hover: none) {
+    #atomic-cursor-dot,
+    #atomic-cursor-ring {
+        display: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -279,3 +344,4 @@ body > *:not(#matrix-rain) {
         display: none;
     }
 }
+
