@@ -171,12 +171,12 @@
 }
 
 
-/* HTB CHALLENGE CARDS — BADGES STYLE */
+/* HTB CHALLENGE CARDS — SITE STYLE */
 
 .htb-machine-card {
     background: rgba(0, 255, 102, 0.025);
     border: 1px solid rgba(0, 255, 102, 0.18);
-    border-radius: 8px;
+    border-radius: 0;
     transition: all 0.3s ease;
 }
 
