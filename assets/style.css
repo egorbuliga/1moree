@@ -362,3 +362,163 @@ body {
     }
 }
 
+
+/* =========================================
+   1MOREE — HACK PROGRESS LOADER
+========================================= */
+
+#hack-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    color: #00ff66;
+    font-family: "Courier New", monospace;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+#hack-loader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#hack-loader .loader-content {
+    width: min(440px, calc(100% - 48px));
+}
+
+#hack-loader .loader-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0, 255, 102, 0.25);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#hack-loader .loader-brand {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+#hack-loader .loader-status {
+    color: rgba(0, 255, 102, 0.65);
+    font-size: 10px;
+}
+
+#hack-loader .loader-percent {
+    margin: 30px 0 12px;
+    font-size: clamp(48px, 12vw, 68px);
+    line-height: 1;
+    font-weight: normal;
+    letter-spacing: -3px;
+    color: #00ff66;
+    text-shadow: 0 0 12px rgba(0, 255, 102, 0.18);
+}
+
+#hack-loader .loader-percent-symbol {
+    font-size: 22px;
+    letter-spacing: 0;
+    color: rgba(0, 255, 102, 0.65);
+}
+
+#hack-loader .loader-progress-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(0, 255, 102, 0.12);
+    overflow: hidden;
+}
+
+#hack-loader .loader-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #00ff66;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.55);
+    transition: width 0.12s linear;
+}
+
+#hack-loader .loader-terminal {
+    min-height: 112px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.7px;
+}
+
+#hack-loader .loader-line {
+    color: rgba(0, 255, 102, 0.55);
+}
+
+#hack-loader .loader-line.done {
+    color: #00ff66;
+}
+
+#hack-loader .loader-line.current {
+    color: rgba(0, 255, 102, 0.9);
+}
+
+#hack-loader .loader-line.current::after {
+    content: "_";
+    animation: loader-blink 0.7s steps(2, start) infinite;
+}
+
+#hack-loader .loader-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 255, 102, 0.18);
+    color: rgba(0, 255, 102, 0.4);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+@keyframes loader-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* Prevent scrolling while loader is visible */
+
+body.hack-loader-active {
+    overflow: hidden;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+    #hack-loader .loader-top {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    #hack-loader .loader-terminal {
+        font-size: 9px;
+    }
+
+    #hack-loader .loader-bottom {
+        font-size: 8px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #hack-loader,
+    #hack-loader * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
