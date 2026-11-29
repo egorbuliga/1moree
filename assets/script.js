@@ -59,3 +59,110 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 })();
+
+
+/* =================================
+   MATRIX RAIN EFFECT
+================================= */
+
+(function () {
+    const canvas = document.createElement("canvas");
+    canvas.id = "matrix-rain";
+
+    document.body.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+
+    const characters =
+        "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&@<>/{}[]";
+
+    const fontSize = 14;
+
+    let columns = 0;
+    let drops = [];
+    let animationId;
+
+    const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+        canvas.remove();
+        return;
+    }
+
+    function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        columns = Math.ceil(window.innerWidth / (fontSize * 2));
+
+        drops = Array.from(
+            { length: columns },
+            () => Math.random() * -100
+        );
+    }
+
+    function draw() {
+        ctx.fillStyle = "rgba(5, 5, 5, 0.12)";
+        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+
+            // Low density: draw only selected columns
+            if (i % 2 !== 0) continue;
+
+            const char = characters[
+                Math.floor(Math.random() * characters.length)
+            ];
+
+            const x = i * fontSize * 2;
+            const y = drops[i] * fontSize;
+
+            // Occasional brighter characters
+            if (Math.random() < 0.08) {
+                ctx.fillStyle = "#00ff66";
+                ctx.shadowColor = "#00ff66";
+                ctx.shadowBlur = 8;
+            } else {
+                ctx.fillStyle = "rgba(0, 255, 102, 0.65)";
+                ctx.shadowBlur = 0;
+            }
+
+            ctx.fillText(char, x, y);
+
+            ctx.shadowBlur = 0;
+
+            // Medium speed
+            if (y > window.innerHeight && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+
+            drops[i] += 0.65;
+        }
+
+        animationId = requestAnimationFrame(draw);
+    }
+
+    resizeCanvas();
+    draw();
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // Pause animation when tab is hidden
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            cancelAnimationFrame(animationId);
+        } else {
+            draw();
+        }
+    });
+})();
