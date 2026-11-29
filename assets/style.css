@@ -243,6 +243,7 @@
 }
 
 
+
 /* =================================
    MATRIX RAIN BACKGROUND
 ================================= */
@@ -254,7 +255,7 @@
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.25;
+    opacity: 0.20;
 }
 
 /* Keep website content above Matrix */
@@ -269,13 +270,9 @@ body > *:not(#matrix-rain) {
     z-index: 1;
 }
 
-/* Matrix canvas stays behind everything */
-
 #matrix-rain {
     z-index: -1;
 }
-
-/* Disable animation for reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
     #matrix-rain {
