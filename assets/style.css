@@ -218,3 +218,21 @@
 .htb-section-header h2 {
     white-space: nowrap;
 }
+
+/* HTB SECTION HEADER — UNIFIED TYPOGRAPHY */
+
+.htb-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.htb-section-header span,
+.htb-section-header h2 {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+    color: #00ff66;
+    white-space: nowrap;
+}
