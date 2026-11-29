@@ -345,3 +345,43 @@ body > *:not(#matrix-rain):not(#atomic-cursor-dot):not(#atomic-cursor-ring) {
     }
 }
 
+/* =================================
+   MOBILE SIDEBAR FIX
+================================= */
+
+@media (max-width: 768px) {
+
+    /* Sidebar above page content */
+    .sidebar,
+    .nav-menu,
+    .mobile-menu {
+        position: fixed;
+        z-index: 99990;
+        background: #050505 !important;
+        opacity: 1;
+        pointer-events: auto;
+        isolation: isolate;
+    }
+
+    /* Menu links must be clickable */
+    .sidebar a,
+    .nav-menu a,
+    .mobile-menu a {
+        position: relative;
+        z-index: 99991;
+        pointer-events: auto;
+    }
+
+    /* Matrix must never intercept clicks */
+    #matrix-rain {
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Cursor must never intercept clicks */
+    #atomic-cursor-dot,
+    #atomic-cursor-ring {
+        pointer-events: none;
+    }
+}
+
