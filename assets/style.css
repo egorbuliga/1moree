@@ -201,9 +201,20 @@
     color: #00ff66;
 }
 
-/* HTB SECTION HEADERS — UNIFIED COLOR */
+/* HTB SECTION HEADERS — */
 
 .htb-section-header span,
 .htb-section-header h2 {
     color: #00ff66;
+}
+.htb-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.htb-section-header span,
+.htb-section-header h2 {
+    white-space: nowrap;
 }
