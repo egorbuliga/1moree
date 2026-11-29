@@ -230,9 +230,55 @@
 .htb-section-header span,
 .htb-section-header h2 {
     font-size: 18px;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.2;
     margin: 0;
     color: #00ff66;
     white-space: nowrap;
+}
+
+.htb-section-header span,
+.htb-section-header h2 {
+    font-weight: 700;
+}
+
+
+/* =================================
+   MATRIX RAIN BACKGROUND
+================================= */
+
+#matrix-rain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.25;
+}
+
+/* Keep website content above Matrix */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body > *:not(#matrix-rain) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Matrix canvas stays behind everything */
+
+#matrix-rain {
+    z-index: -1;
+}
+
+/* Disable animation for reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #matrix-rain {
+        display: none;
+    }
 }
