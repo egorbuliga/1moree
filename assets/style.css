@@ -522,3 +522,16 @@ body.hack-loader-active {
         transition: none !important;
     }
 }
+
+/* =========================================
+   1MOREE — ACCESS FINISH EFFECT
+========================================= */
+
+#hack-loader .loader-line.access-finish {
+    color: #00ff66 !important;
+    font-weight: bold;
+    text-shadow:
+        0 0 5px rgba(0, 255, 102, 0.8),
+        0 0 12px rgba(0, 255, 102, 0.6),
+        0 0 22px rgba(0, 255, 102, 0.4);
+}
