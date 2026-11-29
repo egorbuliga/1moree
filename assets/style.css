@@ -242,12 +242,14 @@
     font-weight: 700;
 }
 
-
-
-
 /* =================================
    MATRIX RAIN BACKGROUND
 ================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
 
 #matrix-rain {
     position: fixed;
@@ -255,20 +257,7 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 0;
-    opacity: 0.28;
-}
-
-/* Website content above background */
-
-body {
-    position: relative;
-    isolation: isolate;
-}
-
-body > *:not(#matrix-rain):not(#atomic-cursor-dot):not(#atomic-cursor-ring) {
-    position: relative;
-    z-index: 1;
+    z-index: -1;
 }
 
 /* =================================
@@ -345,43 +334,31 @@ body > *:not(#matrix-rain):not(#atomic-cursor-dot):not(#atomic-cursor-ring) {
     }
 }
 
-/* =================================
-   MOBILE SIDEBAR FIX
-================================= */
+/* MOBILE NAVIGATION — LAYER FIX */
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
 
-    /* Sidebar above page content */
-    .sidebar,
-    .nav-menu,
-    .mobile-menu {
-        position: fixed;
-        z-index: 99990;
-        background: #050505 !important;
+    .site-header {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .nav {
+        position: absolute;
+        z-index: 1001;
+        background: #071009 !important;
         opacity: 1;
         pointer-events: auto;
-        isolation: isolate;
     }
 
-    /* Menu links must be clickable */
-    .sidebar a,
-    .nav-menu a,
-    .mobile-menu a {
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a {
         position: relative;
-        z-index: 99991;
+        z-index: 1002;
         pointer-events: auto;
-    }
-
-    /* Matrix must never intercept clicks */
-    #matrix-rain {
-        z-index: 0;
-        pointer-events: none;
-    }
-
-    /* Cursor must never intercept clicks */
-    #atomic-cursor-dot,
-    #atomic-cursor-ring {
-        pointer-events: none;
     }
 }
 
