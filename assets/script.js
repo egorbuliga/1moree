@@ -145,11 +145,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const y = drops[i] * fontSize;
 
             // Very subtle green characters
-            ctx.fillStyle = "rgba(176, 38, 255, 0.35)";
+            ctx.fillStyle = "rgba(0, 255, 102, 0.35)";
 
             // Rare slightly brighter characters
             if (Math.random() < 0.025) {
-                ctx.fillStyle = "rgba(176, 38, 255, 0.65)";
+                ctx.fillStyle = "rgba(0, 255, 102, 0.65)";
             }
 
             ctx.fillText(char, x, y);
