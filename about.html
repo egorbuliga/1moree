@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet Kyrylo Hulenko (1moree), a cybersecurity cadet focused on cyber defense, OSINT and critical infrastructure protection.">
+  <title>About Me | 1moree</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/about.css">
+  <script defer src="assets/script.js"></script>
+  <script defer src="assets/about.js"></script>
+</head>
+<body class="about-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">1moree<span>_</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="about.html" class="active" aria-current="page">ABOUT ME</a>
+      <a href="certificates.html">CERTIFICATES</a>
+      <a href="tryhackme.html">TRYHACKME</a>
+      <a href="hackthebox.html">HACK THE BOX</a>
+    </nav>
+  </header>
+  <noscript>
+    <style>
+      .about-page .menu-toggle { display: none; }
+      .about-page .site-header { flex-wrap: wrap; }
+      .about-page .nav { display: flex; position: static; padding: 0; background: none; border: 0; }
+    </style>
+  </noscript>
+
+  <main class="wrap dossier">
+    <div class="tablet">
+      <div class="tablet-screen">
+        <div class="tablet-toolbar">
+          <p><span class="tablet-indicator" aria-hidden="true"></span> Operator dossier</p>
+          <button class="tablet-control" type="button" id="boot-replay" hidden>Replay boot</button>
+        </div>
+
+        <div class="dossier-content">
+          <div class="dossier-profile">
+            <figure class="operator-id">
+              <div class="operator-avatar" aria-hidden="true">
+                <div class="operator-emblem">
+                  <span class="operator-hood"></span>
+                  <span class="operator-terminal">&gt;_</span>
+                </div>
+              </div>
+              <figcaption><span>Call sign</span><strong>1moree</strong></figcaption>
+            </figure>
+
+            <section class="operator-bio" aria-labelledby="operator-name">
+              <p class="dossier-label">Cybersecurity cadet</p>
+              <h1 id="operator-name">Kyrylo Hulenko</h1>
+              <p class="operator-summary">I’m a third-year cadet interested in protecting Ukraine’s critical infrastructure and helping counter cybercrime. I’m also learning to build tools that make open-source research and analysis more effective.</p>
+              <dl class="operator-details">
+                <div>
+                  <dt>University</dt>
+                  <dd>Kharkiv National University of Internal Affairs, Educational and Research Institute No. 4</dd>
+                </div>
+                <div>
+                  <dt>Specialty · 125 (F5)</dt>
+                  <dd>Cybersecurity and Information Protection</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+
+          <div class="dossier-grid">
+            <section class="dossier-panel" aria-labelledby="skills-heading">
+              <h2 id="skills-heading">Skills</h2>
+              <dl class="dossier-list">
+                <div>
+                  <dt>Cybersecurity</dt>
+                  <dd>Practice in network analysis, lab-based penetration testing, cryptography, and security monitoring with SIEM. I work with Kali Linux, Windows, Wireshark, and Nmap.</dd>
+                </div>
+                <div>
+                  <dt>Open-Source Intelligence</dt>
+                  <dd>Hands-on experience collecting and analyzing publicly available information with tools including Shodan and Sherlock.</dd>
+                </div>
+                <div>
+                  <dt>Programming &amp; Web</dt>
+                  <dd>Foundations in Python, C#, and Lua, with experience building websites using HTML, CSS, and JavaScript. I’m learning web automation with Selenium, Playwright, and Scrapy and have basic Photoshop skills.</dd>
+                </div>
+                <div>
+                  <dt>Communication &amp; Teamwork</dt>
+                  <dd>Clear writing, constructive collaboration, and organized workflows and documentation.</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="dossier-panel" aria-labelledby="activities-heading">
+              <h2 id="activities-heading">Activities &amp; Training</h2>
+              <dl class="dossier-list">
+                <div>
+                  <dt>Cyber Research &amp; Analysis</dt>
+                  <dd>Since my first year, I’ve been active in my university’s cyber research and analysis training center. I contribute to Media Global and Media Chernivtsi, projects focused on information security and countering disinformation.</dd>
+                </div>
+                <div>
+                  <dt>Public Outreach</dt>
+                  <dd>I take part in BRAMA outreach events that help people recognize online threats and stay safe online. I also participate in Ukrainian and international conferences.</dd>
+                </div>
+                <div>
+                  <dt>Labs &amp; CTFs</dt>
+                  <dd>I practice on TryHackMe and Hack The Box and compete in CTFs covering web security, OSINT, steganography, cryptography, forensics, and reverse engineering.</dd>
+                </div>
+                <div>
+                  <dt>Certificates</dt>
+                  <dd>I’ve earned certificates through Cisco, TryHackMe, EC-Council, CodeRed, Prometheus, Basel LEARN, and Diia Education.</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+
+          <nav class="dossier-links" aria-label="Related portfolio pages">
+            <a class="tablet-control tablet-control-primary" href="certificates.html">View certificates</a>
+            <a class="tablet-control" href="tryhackme.html">TryHackMe</a>
+            <a class="tablet-control" href="hackthebox.html">Hack The Box</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="tablet-boot" id="tablet-boot" aria-labelledby="boot-title">
+    <div class="tablet">
+      <div class="tablet-screen">
+        <div class="tablet-toolbar">
+          <p><span class="tablet-indicator" aria-hidden="true"></span> Field tablet</p>
+          <button class="tablet-control" type="button" id="boot-skip" autofocus>Skip intro</button>
+        </div>
+        <div class="boot-content">
+          <h2 id="boot-title">Tablet startup</h2>
+          <p class="boot-status" id="boot-status">Running power-on self-test</p>
+          <div class="boot-meter" aria-hidden="true">
+            <div class="boot-track"><span id="boot-progress"></span></div>
+            <span class="boot-percent" id="boot-percent">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <span>© <span data-year></span> 1moree | HULENKO K.</span>
+    <span>Cybersecurity portfolio</span>
+  </footer>
+</body>
+</html>
